@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ metadata.language }}" data-theme="light">
+<html lang="{{ metadata.language }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,28 +18,48 @@
         * Retrieve via `{% getBundle "js" %}` or `{% getBundleFileUrl "js" %}`
     3. Learn more: https://github.com/11ty/eleventy-plugin-bundle
     #}
-    <link href="css/style.css" rel="stylesheet">
-    <script src="js/app.js" defer="defer"></script>
+    <link href="/css/style.css" rel="stylesheet">
+
+
+    <script type="importmap">
+        {
+          "imports": {
+            "react": "https://esm.sh/react@18",
+            "react-dom": "https://esm.sh/react-dom@18",
+            "react-dom/client": "https://esm.sh/react-dom@18/client",
+            "@react-three/fiber": "https://esm.sh/@react-three/fiber@9",
+            "@react-three/drei": "https://esm.sh/@react-three/drei@9",
+            "three": "https://esm.sh/three@0.173.0"
+          }
+        }
+    </script>
+
+
+    {#    <script type="importmap">#}
+{#        {#}
+{#          "imports": {#}
+{#            "three": "https://cdn.jsdelivr.net/npm/three@0.173.0/build/three.module.js",#}
+{#            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.173.0/examples/jsm/",#}
+{#            "three.interactive": "https://cdn.jsdelivr.net/npm/three.interactive@1.8.0/+esm"#}
+{#          }#}
+{#        }#}
+{#    </script>#}
+    <script src="/js/app.js" type="module" defer></script>
 </head>
 <body>
-<a href="#skip" class="visually-hidden">Skip to main content</a>
+<a href="#main" class="visually-hidden">Skip to main content</a>
 
 {# Include the header. #}
-<div class="container">
-    {% include "partials/header.njk" %}
-</div>
+{% include "partials/header.njk" %}
 
-
-<main id="skip">
+<main id="main">
     <heading-anchors>
         {{ content | safe }}
     </heading-anchors>
 </main>
 
 {# Include the footer. #}
-<div class="container">
-    {% include "partials/footer.njk" %}
-</div>
+{% include "partials/footer.njk" %}
 
 <!-- This page `{{ page.url }}` was built on {% currentBuildDate %} -->
 </body>

@@ -1,0 +1,53 @@
+header {
+    :any-link {
+        color: inherit;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    .container {
+        display: flex;
+        /* Look into this and flex-wrap property. */
+        /* They might be the same, but I'm not sure. */
+        flex-flow: row wrap;
+        justify-content: space-between;
+        align-items: baseline;
+
+        /* https://website-from-scratch-2.netlify.app/lessons/animating-the-navigation/better-alternative-to-overflow-hidden */
+        overflow-x: clip;
+    }
+
+    svg {
+        width: var(--size-7);
+        display: inline-block;
+    }
+
+    h1 a {
+        display: flex;
+        align-items: baseline;
+        gap: var(--size-2);
+        font-size: var(--size-8);
+
+        svg {
+            width: var(--size-8);
+        }
+    }
+}
+
+nav ul {
+    display: flex;
+    flex-direction: row;
+    list-style: none;
+    gap: var(--size-3);
+    align-items: baseline;
+}
+
+nav li a {
+    display: flex;
+    align-items: center;
+    gap: var(--size-2);
+    font-size: var(--size-5);
+}

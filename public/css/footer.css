@@ -1,0 +1,25 @@
+footer {
+    background-color: var(--surface-2);
+}
+
+footer .container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+footer ul {
+    list-style: none;
+}
+
+footer .social-links {
+    display: flex;
+    gap: var(--size-2);
+    align-items: center;
+}
+
+footer svg {
+    width: var(--size-8);
+    display: inline-block;
+}

@@ -1,56 +1,275 @@
-/* copied from our previous work. Do not delete! */
-@layer base {
-    :root {
-        /* colors */
-        --black: #000501;
-        --tan: #b6b57b;
-        --green: #31b28a;
-        --lightgreen: #8cdfc5;
-        --red: #ff4404;
-        --white: #ffffff;
+/* the props */
+@import "https://unpkg.com/open-props";
 
-        /* Light mode variables */
-        --background-color: var(--white);
-        --text-color: var(--black);
-        --link-color: var(--green);
+/* optional imports that use the props */
+/*@import "https://unpkg.com/open-props/normalize.min.css";*/
+/*@import "https://unpkg.com/open-props/buttons.min.css";*/
 
-        /* font families */
-        --main: "Lato", sans-serif;
-        --heading: "Josefin Sans", sans-serif;
-        --mono: "Fira mono", monospace;
+@import "header.css";
+@import "footer.css";
 
-        /* type scale */
-        --base-size: 1.2rem;
-        --scale: 1.25;
-        --h1: calc(var(--h2) * var(--scale));
-        --h2: calc(var(--h3) * var(--scale));
-        --h3: calc(var(--h4) * var(--scale));
-        --h4: calc(var(--h5) * var(--scale));
-        --h5: calc(var(--h6) * var(--scale));
-        --h6: var(--base-size);
-        --small: calc(var(--base-size) / var(--scale));
-    }
+@view-transition {
+    navigation: auto;
+}
 
-    /* Dark mode variables */
-    [data-theme="dark"] {
-        --background-color: var(--black);
-        --text-color: var(--white);
-        --link-color: var(--lightgreen);
-    }
+@layer reset, vars, base, layout, components;
 
-    /* border box model: https://css-tricks.com/box-sizing/ */
-    html {
-        box-sizing: border-box;
-    }
-
+@layer reset {
+    /* https://piccalil.li/blog/a-more-modern-css-reset/ */
+    /* https://website-from-scratch-1.netlify.app/lessons/setting-the-stage/resetting-our-css */
     *,
     *::before,
     *::after {
-        box-sizing: inherit;
+        box-sizing: border-box;
     }
 
+    /* Prevent font size inflation */
+    /* https://kilianvalkhof.com/2022/css-html/your-css-reset-needs-text-size-adjust-probably/ */
+    html {
+        -moz-text-size-adjust: none;
+        -webkit-text-size-adjust: none;
+        text-size-adjust: none;
+    }
+
+    /* Remove default margin in favour of better control in authored CSS */
+    body,
+    h1,
+    h2,
+    h3,
+    h4,
+    p,
+    figure,
+    blockquote,
+    dl,
+    dd {
+        /*margin: 0;*/
+        margin-block-end: 0;
+    }
+
+    /* Remove list styles on ul, ol elements with a list role, which suggests default styling will be removed */
+    /* https://www.scottohara.me/blog/2019/01/12/lists-and-safari.html */
+    ul[role="list"],
+    ol[role="list"] {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Set core body defaults */
+    body {
+        min-block-size: 100vh;
+        line-height: 1.5;
+    }
+
+    /* Set shorter line heights on headings and interactive elements */
+    h1,
+    h2,
+    h3,
+    h4,
+    button,
+    input,
+    label {
+        line-height: 1.1;
+    }
+
+    /* Balance text wrapping on headings */
+    h1,
+    h2,
+    h3,
+    h4 {
+        text-wrap: balance;
+    }
+
+    /* Prevent one-word orphan text on a line. */
+    p,
+    li {
+        text-wrap: pretty;
+        /* https://moderncss.dev/generating-font-size-css-rules-and-creating-a-fluid-type-scale/#preventing-text-overflow */
+        overflow-wrap: break-word;
+        hyphens: auto;
+    }
+
+    /* Always fill the available space. */
+    img,
+    picture {
+        max-inline-size: 100%;
+        display: block;
+    }
+
+    /* Inherit fonts for inputs and buttons */
+    input,
+    button,
+    textarea,
+    select {
+        font-family: inherit;
+        font-size: inherit;
+    }
+
+    /* A elements that don't have a class get default styles */
+    a:not([class]) {
+        text-decoration-skip-ink: auto;
+        color: currentColor;
+    }
+
+    /* Make sure textareas without a rows attribute are not tiny */
+    textarea:not([rows]) {
+        min-height: 10em;
+    }
+
+    /* Anything that has been anchored to should have extra scroll margin */
+    :target {
+        scroll-margin-block: 5ex;
+    }
+}
+
+@layer vars {
+    :root {
+        --font-base: var(--font-classical-humanist);
+
+        --size-content-4: 72ch;
+
+        /* Colors. */
+        /* https://12daysofweb.dev/2024/css-light-dark/ */
+        --clr-accent: light-dark(hsl(328, 100%, 54%), hsl(330, 100%, 71%));
+        --clr-bg-1: light-dark(hsl(0, 0%, 100%), hsl(0, 0%, 0%));
+        --clr-bg-2: light-dark(hsl(0, 0%, 95%), hsl(0, 0%, 05%));
+        --clr-fg-1: light-dark(hsl(0, 0%, 0%), hsl(0, 0%, 100%));
+        --clr-fg-2: light-dark(hsl(0, 0%, 05%), hsl(0, 0%, 95%));
+    }
+}
+
+@layer base {
+    html {
+        font-family: var(--font-humanist), sans-serif;
+        line-height: 1.5;
+
+        /*scroll-behavior: smooth;*/
+        /*scroll-padding-top: 10vh;*/
+
+        accent-color: var(--clr-accent);
+        background-color: var(--clr-bg-2);
+        color: var(--clr-fg-1);
+
+        color-scheme: light dark;
+
+        &[data-color-scheme="light"] {
+            color-scheme: light;
+        }
+
+        &[data-color-scheme="dark"] {
+            color-scheme: dark;
+        }
+    }
+
+    *:focus-visible {
+        outline: 2px solid var(--clr-accent);
+    }
+
+    :any-link {
+        color: var(--clr-fg-1);
+    }
+
+    body {
+        display: flex;
+        flex-direction: column;
+        gap: var(--size-4);
+    }
+
+    main {
+        flex-grow: 1;
+    }
+
+    h1, h2, h3, h4 {
+        font-family: var(--font-base), sans-serif;
+    }
+
+    button {
+        color: var(--clr-bg-1);
+        background-color: var(--clr-accent);
+        border: 1px solid var(--clr-fg-1);
+    }
+
+    svg {
+        fill: var(--clr-fg-1);
+    }
+
+    p {
+        font-size: var(--font-size-3);
+        max-inline-size: var(--size-content-4);
+        padding-block: var(--size-1);
+        padding-inline: var(--size-2);
+    }
+
+    blockquote {
+        position: relative; /* for pseudo-elements positioning if needed */
+        border-inline-start: 0.25rem solid gray; /* Adjust border style */
+        max-inline-size: var(--size-content-4);
+        padding-inline: var(--size-3); /* Space inside blockquote */
+        margin-block: var(--size-4); /* Top and bottom spacing */
+        font-style: italic; /* Common style for quotes */
+        color: var(--clr-fg-2, gray); /* Softer text color */
+
+        &::before {
+            content: open-quote; /* Adds the opening quote */
+            font-size: 3.5rem; /* Larger font for emphasis */
+            line-height: 0; /* No extra height added */
+            position: absolute; /* Float the quote */
+            inline-size: auto; /* Allow proper fit */
+            inset-inline-start: 0; /* Align to the left edge */
+            inset-block-start: 0; /* Align to the top of the blockquote */
+            color: var(--clr-accent); /* Matches the accent or border color */
+        }
+
+        &::after {
+            content: close-quote; /* Adds the closing quote */
+            font-size: 3.5rem; /* Matches the size of the opening quote */
+            line-height: 0;
+            position: absolute; /* Float the quote */
+            inline-size: auto;
+            inset-inline-end: 0; /* Align to the right edge */
+            inset-block-end: 0; /* Align to the bottom of the blockquote */
+            color: var(--clr-accent);
+        }
+
+        /* Optional: Style for the inner text for clarity */
+        > p {
+            margin: 0; /* Remove paragraph margins inside blockquotes */
+            padding: var(--size-2); /* Padding inside for spacing */
+            font-family: var(--font-base, serif); /* Define font family */
+        }
+    }
+}
+
+@layer layout {
+    .container {
+        max-width: var(--size-lg);
+        margin-inline: auto;
+        padding: var(--size-4);
+        /*background-color: var(--clr-bg-1);*/
+    }
+
+    /* Is this really better than Flexbox? */
+    /* The gap property basically applies margins between elements and is more responsive. */
+    /* https://codepen.io/kevinpowell/pen/WNVaqeZ */
+    .flow > :where(:not(:first-child)) {
+        margin-block-start: var(--size-4, 1em);
+    }
+
+    /* Taken from https://website-from-scratch-2.netlify.app/lessons/the-second-page-content/the-mushroom-guide .*/
+    .grid-auto-fit {
+        --grid-auto-fit-min-column-size: 450px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(var(--grid-auto-fit-min-column-size), 100%), 1fr)
+  );
+    }
+}
+
+@layer components {
+
     /* h/t Scott O'Hara https://css-tricks.com/inclusively-hidden/ */
-    .sr-only:not(:focus):not(:active) {
+    /* Can use this to add to link text for things like "Learn More" button. */
+    /* You can make that "Learn More <span class="visually-hidden"> about the thing</span>" and only screen readers will see it. */
+    .visually-hidden:not(:focus):not(:active) {
         clip: rect(0 0 0 0);
         clip-path: inset(50%);
         height: 1px;
@@ -60,353 +279,12 @@
         width: 1px;
     }
 
-    body {
-        background-color: var(--background-color);
-        color: var(--text-color);
-        font-family: var(--main), serif;
-        line-height: 1.5;
-        font-size: var(--base-size);
-        margin: 0;
-        padding: 0;
-
-        transition: background-color 0.5s ease, color 0.5s ease;
+    .surface {
+        background-color: var(--clr-bg-1);
     }
 
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6 {
-        font-family: var(--heading), serif;
-        text-transform: uppercase;
-    }
-
-    h1 {
-        font-size: var(--h1);
-    }
-
-    h2 {
-        font-size: var(--h2);
-    }
-
-    h3 {
-        font-size: var(--h3);
-    }
-
-    h4 {
-        font-size: var(--h4);
-    }
-
-    h5 {
-        font-size: var(--h5);
-    }
-
-    h6 {
-        font-size: var(--h6);
-    }
-
-    .mono {
-        font-family: var(--mono), serif;
-    }
-
-    .colors {
-        display: flex;
-        /* you could do this with grid as well, but you may need a few more lines of code */
-    }
-
-    .colors>* {
-        width: 50px;
-        height: 50px;
-        margin-right: 20px;
-        border: 1px solid black;
-    }
-
-    .white {
-        background-color: var(--white);
-    }
-
-    .black {
-        background-color: var(--black);
-    }
-
-    .tan {
-        background-color: var(--tan);
-    }
-
-    .green {
-        background-color: var(--green);
-    }
-
-    .lightgreen {
-        background-color: var(--lightgreen);
-    }
-
-    .red {
-        background-color: var(--red);
-    }
-
-    a {
-        color: var(--link-color);
-    }
-
-    a:hover {
-        text-decoration: none;
-    }
-
-    img {
-        max-width: 100%;
-    }
-
-    figure {
-        margin: 0;
-        padding: 0;
-    }
-
-    .container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 1rem;
-    }
-
-    .button {
-        display: inline-block;
-        background-color: var(--text-color);
-        color: var(--background-color);
-        padding: 1rem 0.8rem 0.8rem 0.8rem;
-        border-radius: 5px;
-        text-decoration: none;
-        font-family: var(--heading), serif;
-        font-size: var(--small);
-        text-transform: uppercase;
-        font-weight: 600;
-        line-height: 1;
-    }
-
-    .button:hover {
-        background-color: var(--link-color);
-    }
-
-    #theme-toggle {
-        font-size: 1.25rem; /* Adjust size */
-        color: var(--text-color); /* Use a theme-friendly color */
-        background: none; /* Remove default button styles */
-        border: none;
-        cursor: pointer;
-        padding: 0.5rem;
-        margin-left: auto;
+    .container.writing {
+        width: fit-content;
     }
 }
 
-
-@layer header {
-
-    /* originally placed so that we could see what we were doing when creating the navbar */
-    /* body {
-      background-color: black;
-    } */
-    header {
-        display: flex;
-        flex-flow: row wrap;
-        justify-content: space-between;
-        align-items: baseline;
-        margin-bottom: 6rem;
-    }
-
-    header h1 {
-        font-size: var(--h3);
-        color: var(--text-color);
-        font-weight: 300;
-        margin: 0;
-    }
-
-    header a {
-        text-decoration: none;
-        color: var(--text-color);
-    }
-
-    header a.button {
-        color: var(--background-color);
-    }
-
-    header a:hover:not(.button) {
-        color: var(--link-color);
-    }
-
-    header svg {
-        width: 30px;
-        fill: var(--text-color);
-        margin-top: 0.5rem;
-    }
-
-    header a:hover svg {
-        fill: var(--link-color);
-    }
-
-    nav {
-        font-family: var(--heading), serif;
-        font-weight: 600;
-        margin: 0;
-        padding: 0;
-    }
-
-    nav ul {
-        margin: 0;
-        padding: 0;
-        list-style-type: none;
-        display: flex;
-        flex-flow: row wrap;
-        justify-content: center;
-        align-items: center;
-        gap: 2rem;
-    }
-
-    /*@media (max-width: 900px) {*/
-        header {
-            justify-content: center;
-        }
-
-        header h1 {
-            flex-basis: 100%;
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-    /*}*/
-
-    /*@media (max-width: 640px) {*/
-        header {
-            justify-content: space-between;
-        }
-
-        header h1 {
-            flex-basis: auto;
-        }
-
-        /* hamburger button is the button HTML element */
-        header button {
-            display: block;
-            font-size: 3rem;
-            line-height: 1;
-            border: 0;
-            background: transparent;
-            color: var(--black);
-        }
-
-        header button:hover {
-            color: var(--green);
-        }
-
-    header .button-toggles {
-        display: flex;
-        flex-flow: row wrap;
-        justify-content: center;
-        align-items: center;
-        gap: 1rem;
-    }
-
-        header #menu-toggle::after {
-            content: "\2630";
-            color: var(--text-color);
-        }
-
-        /* menu that appears when hamburger is clicked */
-        nav {
-            position: fixed;
-            top: 0;
-            right: 200%;
-            width: 100vw;
-            height: 100vh;
-            opacity: 0;
-            background: var(--background-color);
-            padding-top: 7%;
-            transition: right 0s 0.5s, opacity 0.5s;
-        }
-
-        /* trigger for animation - pulls down nav box */
-        button:focus+nav,
-        button:focus-within+nav {
-            right: 0;
-            opacity: 1;
-            transition: right 0s, opacity 0.5s;
-        }
-
-        nav ul {
-            display: block;
-            text-align: center;
-            position: relative;
-            top: -50vh;
-            transition: top 0.5s;
-        }
-
-        /* trigger for animation - makes the links in motion */
-        button:focus+nav ul,
-        button:focus-within+nav ul {
-            top: 0;
-        }
-
-        /* styling for links and SVGs in the mobile menu */
-        nav a:any-link:not(.button) {
-            display: block;
-            padding: 1.5rem;
-            color: var(--green);
-        }
-
-        nav a svg {
-            fill: var(--green);
-        }
-
-        nav a:hover,
-        nav a svg:hover {
-            color: var(--tan);
-            fill: var(--tan);
-        }
-
-        /* keep spacing even between link items */
-        nav .button {
-            margin-top: 1.5rem;
-        }
-
-        /* sets up the close icon - clicking anywhere not on a link will close the menu */
-        nav ul::after {
-            content: "\2716";
-            color: var(--link-color);
-            display: block;
-            position: absolute;
-            top: 0.125rem;
-            right: 0.5rem;
-            font-size: 3rem;
-            line-height: 1;
-        }
-    /*}*/
-}
-
-@layer footer {
-    footer {
-        text-align: center;
-        padding: 6rem 0;
-        background: var(--black) url("../img/fem-stars.jpg") no-repeat center center;
-        background-size: cover;
-        color: var(--white);
-    }
-
-    footer ul {
-        list-style-type: none;
-        padding: 0;
-        margin: 2rem 0;
-        display: flex;
-        flex-flow: row wrap;
-        justify-content: center;
-        gap: 3rem;
-        font-size: 3rem;
-    }
-
-    footer svg {
-        width: 40px;
-        fill: var(--white);
-    }
-
-    footer a:hover svg {
-        fill: var(--green);
-    }
-
-}

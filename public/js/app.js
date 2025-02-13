@@ -1,21 +1,34 @@
+// Function to apply the correct theme to the <html> element
+export function applyTheme(theme) {
+  const htmlElement = document.documentElement;
 
-document.addEventListener('DOMContentLoaded', () => {
-  const toggleButton = document.getElementById('theme-toggle');
-  const currentTheme = localStorage.getItem('theme') || 'light';
-
-  // Apply the stored theme (or default to light)
-  document.documentElement.setAttribute('data-theme', currentTheme);
-
-  // Set initial button state
-  if (currentTheme === 'dark') {
-    toggleButton.textContent = '☀️'; // Light mode indication
+  if (theme === "system") {
+    // Check system preference
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    htmlElement.setAttribute("data-color-scheme", prefersDark ? "dark" : "light");
+  } else {
+    // User-selected theme
+    htmlElement.setAttribute("data-color-scheme", theme);
   }
+}
 
-  // Set up click event for button
-  toggleButton.addEventListener('click', () => {
-    const newTheme = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', newTheme);
-    localStorage.setItem('theme', newTheme);
-    toggleButton.textContent = newTheme === 'dark' ? '☀️' : '🌙';
-  });
-});
+// Function to initialize theme logic on page load
+export function initializeTheme() {
+  // Load user settings from localStorage
+  const savedSettings = JSON.parse(localStorage.getItem("siteSettings")) || {};
+  const selectedTheme = savedSettings.theme || "system"; // Default to "system"
+
+  // Apply the saved or default theme
+  applyTheme(selectedTheme);
+
+  // Add listener for system theme changes if the system theme is selected
+  if (selectedTheme === "system") {
+    window.matchMedia("(prefers-color-scheme: dark)")
+      .addEventListener("change", () => {
+        applyTheme("system");
+      });
+  }
+}
+
+// Initialize theme when the script loads
+initializeTheme();

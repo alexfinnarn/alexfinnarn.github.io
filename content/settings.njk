@@ -1,0 +1,75 @@
+---js
+const layout = "layouts/base.njk";
+const title = "Settings";
+
+const eleventyNavigation = {
+  key: title,
+  order: 3
+};
+---
+
+<style>
+  form#settings-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-inline-size: 30rem;
+    padding: 1rem;
+  }
+</style>
+
+<div class="container">
+  <h1> {{ title }} </h1>
+  <!-- The form -->
+  <form id="settings-form">
+    <label for="theme">Select Theme:</label>
+    <select id="theme" name="theme">
+      <option value="system">System</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+
+    <label for="notifications">Enable Notifications:</label>
+    <input type="checkbox" id="notifications" name="notifications">
+
+    <button type="submit">Save Settings</button>
+  </form>
+</div>
+
+<script type="module">
+  import { applyTheme } from "/js/app.js";
+
+  const form = document.getElementById("settings-form");
+
+  // Load saved settings on page load
+  const savedSettings = JSON.parse(localStorage.getItem("siteSettings")) || {};
+  if (savedSettings.theme) {
+    document.getElementById("theme").value = savedSettings.theme;
+  }
+  if (savedSettings.notifications) {
+    document.getElementById("notifications").checked = savedSettings.notifications;
+  }
+
+  // Save settings when the form is submitted
+  form.addEventListener("submit", function (event) {
+    event.preventDefault(); // Prevent page refresh
+
+    // Get form data
+    const formData = new FormData(form);
+    const selectedTheme = formData.get("theme");
+    const notificationsEnabled = form.querySelector("#notifications").checked;
+
+    // Save settings to localStorage
+    const settings = {
+      theme: selectedTheme,
+      notifications: notificationsEnabled,
+    };
+    localStorage.setItem("siteSettings", JSON.stringify(settings));
+
+    // Apply the selected theme dynamically
+    applyTheme(selectedTheme);
+
+    // Provide feedback to the user
+    alert("Settings successfully saved!");
+  });
+</script>

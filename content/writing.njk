@@ -1,0 +1,17 @@
+---js
+const numberOfLatestPostsToShow = 3;
+const layout = "layouts/base.njk";
+const title = "Recent Writings";
+
+const eleventyNavigation = {
+    key: title,
+    order: 2
+};
+---
+
+<div class="container writing">
+    <h1> {{ title }} </h1>
+    {% set postslist = collections.posts %}
+    {% include "partials/postslist.njk" %}
+</div>
+
