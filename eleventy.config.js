@@ -4,6 +4,9 @@ import {eleventyImageTransformPlugin} from "@11ty/eleventy-img";
 import pluginNavigation from "@11ty/eleventy-navigation";
 import pluginSyntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
 
+import "tsx";
+import { renderToStaticMarkup } from "react-dom/server";
+
 import pluginFilters from "./_config/filters.js";
 
 export default async function(eleventyConfig) {
@@ -86,6 +89,15 @@ export default async function(eleventyConfig) {
     return (new Date()).toISOString();
   });
 
+  eleventyConfig.addExtension(["11ty.jsx", "11ty.ts", "11ty.tsx"], {
+    key: "11ty.js",
+    compile: function () {
+      return async function (data) {
+        let content = await this.defaultRenderer(data);
+        return renderToStaticMarkup(content);
+      };
+    },
+  });
 }
 
 export const config = {
@@ -97,6 +109,9 @@ export const config = {
     "html",
     "liquid",
     "11ty.js",
+    "11ty.jsx",
+    "11ty.ts",
+    "11ty.tsx",
   ],
 
   // Pre-process *.md files with: (default: `liquid`)
