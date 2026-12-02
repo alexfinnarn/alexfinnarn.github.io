@@ -27,7 +27,7 @@ const { topic, topics, articles } = Astro.props;
 <Base title={`${topic.name} · Writing`}>
   <div class="container">
     <div class="patch head">
-      <PageHeader label="Writing" title={topic.name} />
+      <PageHeader back={{ href: '/writing/', label: 'Writing' }} title={topic.name} />
       <TopicList topics={topics} current={topic.slug} />
     </div>
     <ArticleList>

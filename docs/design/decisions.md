@@ -105,8 +105,12 @@ On Writing, the topic pages and Home's featured writing (`ArticleList` with `Art
 
 **Now:**
 - Articles sit on one narrow patch of paper, centered, as wide as the text column (`--article-width: 68ch`, picked 2026-11-27), with hatching showing on both sides. At a 1728px window that is about 90 characters a line.
+- Above the title, "← Writing" links back to Writing (`BackLink`, picked 2026-11-27): bold sans, graphite on the pencil underline, blue on hover. Topic pages have the same link in place of their "Writing" label.
+- No full breadcrumb trail. The site is two levels deep, so "Home" would repeat the header and the last step would repeat the title.
 
 **Ruled out:**
+- The link back to Writing as the first item in the byline line, or on a small paper cut-out above the title.
+- A small, muted link back with no underline. It was too quiet.
 - The full-width paper with a 44rem text column on its left, leaving a wide empty margin on the right.
 - A narrower 62ch column on the narrow paper.
 - The full-width paper with a 62ch text column centered on it.

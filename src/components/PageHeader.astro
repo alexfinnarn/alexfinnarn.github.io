@@ -1,15 +1,19 @@
 ---
-// Top of every inner page: optional label, heading, short intro in the default slot.
+// Top of every inner page: optional link back or label, heading, short intro in the default slot.
+import BackLink from './BackLink.astro';
+
 interface Props {
+  /** A link up to the page this one belongs to, shown instead of the label. */
+  back?: { href: string; label: string };
   label?: string;
   title: string;
 }
 
-const { label, title } = Astro.props;
+const { back, label, title } = Astro.props;
 ---
 
 <header class="page-header">
-  {label && <span class="label">{label}</span>}
+  {back ? <BackLink {...back} /> : label && <span class="label">{label}</span>}
   <h1>{title}</h1>
   <div class="intro measure lede"><slot /></div>
 </header>

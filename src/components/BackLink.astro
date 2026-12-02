@@ -1,0 +1,26 @@
+---
+// A link up to the page this one belongs to, above the page's title (articles and topic pages
+// link to Writing). Graphite on the pencil underline, blue on hover, like a title link.
+interface Props {
+  href: string;
+  label: string;
+}
+
+const { href, label } = Astro.props;
+---
+
+<p class="back-link">
+  <span aria-hidden="true">←</span>
+  <a class="title-link" href={href}>{label}</a>
+</p>
+
+<style>
+  .back-link {
+    display: flex;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-4);
+    font-family: var(--font-label);
+    font-size: var(--size-md);
+    font-weight: var(--weight-heading);
+  }
+</style>
