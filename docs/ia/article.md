@@ -9,6 +9,7 @@ Often the first page someone sees, because articles get forwarded. It has to sta
 
 ## Decisions
 
+- Above the title, a link back to Writing.
 - Under the title: the author's name, published date, updated date (when edited after publishing), and reading time.
 - No related or "next" articles for now.
 - Each article ends with its own CTA card that flows from the article's content. It isn't the same on every article. Alex writes each one. Variations may be A/B tested later.
