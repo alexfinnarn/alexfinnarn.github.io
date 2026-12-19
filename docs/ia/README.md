@@ -116,6 +116,7 @@ Repeating content that should be stored as data (Markdown files or a list in cod
 - **updatedDate**, required: no. Shown when the article was edited after publishing
 - **readingTime**, required: no. Computed from the body, not written by hand
 - **image**, required: no. Shown in the index; also a candidate share image
+- **hero**, required: no. Optional animated hero scene (currently `'dawn'`) shown above the article and leading Home's Writing section when the article is newest
 - **topics**, required: no. Tags, possibly organized around personas (see [Writing](writing.md))
 - **externalUrl**, required: no. For pieces published on Medium: the index links out instead of to a page here
 - **cta**, required: no. The article's own closing call to action (see [Article](article.md))

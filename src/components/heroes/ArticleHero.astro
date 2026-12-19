@@ -1,0 +1,17 @@
+---
+// Renders the optional animated hero configured in an article's frontmatter.
+import DawnHero from './DawnHero.astro';
+
+export type HeroName = 'dawn';
+
+interface Props {
+  hero: HeroName;
+  variant?: 'home' | 'article';
+  trigger?: 'load' | 'visible';
+  idPrefix?: string;
+}
+
+const { hero, variant = 'article', trigger = 'load', idPrefix } = Astro.props;
+---
+
+{hero === 'dawn' && <DawnHero variant={variant} trigger={trigger} idPrefix={idPrefix} />}

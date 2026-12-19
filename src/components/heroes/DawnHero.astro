@@ -1,0 +1,388 @@
+---
+// Dawn article hero: generated colored-pencil paper sheets clipped into layered SVG
+// paper cut-out silhouettes with cream cut-paper rims and cast drop shadows.
+// All colors, motion timing, and framing values come from role tokens in themes.css.
+//
+// trigger="load" (default): rises as soon as the page opens (article page).
+// trigger="visible": waits at its starting frame until scrolled into view (Home).
+// Under prefers-reduced-motion: reduce, shows the finished full-dawn picture.
+import { getImage } from 'astro:assets';
+import skyTexImg from '../../assets/heroes/dawn/sky.jpg';
+import sunTexImg from '../../assets/heroes/dawn/sun.jpg';
+import farTexImg from '../../assets/heroes/dawn/hills-far.jpg';
+import nearTexImg from '../../assets/heroes/dawn/hills-near.jpg';
+
+interface Props {
+  variant?: 'home' | 'article';
+  trigger?: 'load' | 'visible';
+  idPrefix?: string;
+}
+
+const { variant = 'article', trigger = 'load', idPrefix = 'dawn' } = Astro.props;
+const p = (name: string) => `${idPrefix}-${name}`;
+
+const WIDTH = 1600;
+const HEIGHT = 620;
+const VIEWBOX = `0 0 ${WIDTH} ${HEIGHT}`;
+const SUN_CX = 795;
+const SUN_CY = 261;
+const SUN_SCALE = 1.22;
+
+const RIDGE_FAR =
+  'M -40 388 C 110 348, 250 318, 410 338 C 560 356, 680 374, 810 356 C 950 336, 1070 312, 1230 326 C 1390 340, 1510 364, 1640 340 L 1640 650 L -40 650 Z';
+
+const RIDGE_MID =
+  'M -40 448 C 130 412, 290 434, 460 410 C 630 386, 760 410, 910 432 C 1060 452, 1210 398, 1380 406 C 1500 412, 1580 432, 1640 420 L 1640 650 L -40 650 Z';
+
+const RIDGE_NEAR =
+  'M -40 518 C 140 490, 310 468, 490 498 C 660 526, 820 484, 1000 502 C 1180 520, 1340 472, 1500 482 C 1560 486, 1610 496, 1640 502 L 1640 650 L -40 650 Z';
+
+const SUN_DISC =
+  'M 0 -108 C 25 -109, 52 -102, 72 -84 C 92 -66, 106 -38, 109 -8 C 112 21, 103 52, 84 74 C 64 96, 34 109, 3 110 C -27 111, -57 100, -78 79 C -99 58, -110 28, -109 -3 C -108 -33, -96 -62, -75 -82 C -53 -102, -26 -107, 0 -108 Z';
+
+const SUN_RAYS = [
+  { angle: -82, d: 'M -9 -126 L -16 -196 L 15 -193 L 10 -125 Z' },
+  { angle: -56, d: 'M -10 -125 L -18 -208 L 16 -205 L 11 -125 Z' },
+  { angle: -30, d: 'M -11 -125 L -15 -194 L 18 -191 L 10 -124 Z' },
+  { angle: -4, d: 'M -12 -126 L -19 -214 L 18 -211 L 12 -125 Z' },
+  { angle: 22, d: 'M -10 -125 L -16 -198 L 17 -195 L 11 -125 Z' },
+  { angle: 48, d: 'M -11 -124 L -18 -210 L 17 -206 L 11 -125 Z' },
+  { angle: 74, d: 'M -9 -125 L -15 -192 L 15 -189 L 10 -124 Z' },
+  { angle: 96, d: 'M -8 -126 L -13 -180 L 13 -177 L 9 -124 Z' },
+  { angle: -102, d: 'M -8 -125 L -13 -176 L 13 -174 L 9 -125 Z' },
+];
+
+const CLOUDS = [
+  {
+    x: 240,
+    y: 148,
+    scale: 1.08,
+    drift: 76,
+    duration: 24,
+    delay: -4,
+    d: 'M -84 18 C -92 0, -76 -18, -56 -16 C -48 -38, -16 -46, 6 -30 C 20 -44, 52 -38, 60 -16 C 82 -18, 98 -2, 92 18 C 88 28, 70 30, 42 28 C 12 31, -36 30, -68 28 C -78 27, -81 24, -84 18 Z',
+  },
+  {
+    x: 1270,
+    y: 132,
+    scale: 0.96,
+    drift: -62,
+    duration: 28,
+    delay: -11,
+    d: 'M -76 16 C -82 -2, -68 -16, -48 -14 C -40 -34, -12 -42, 10 -26 C 24 -38, 50 -32, 56 -14 C 74 -15, 86 0, 82 16 C 78 24, 58 26, 30 25 C -2 27, -38 26, -62 25 C -70 24, -74 22, -76 16 Z',
+  },
+  {
+    x: 560,
+    y: 212,
+    scale: 0.72,
+    drift: 48,
+    duration: 20,
+    delay: -7,
+    d: 'M -70 14 C -76 -2, -60 -14, -42 -12 C -34 -28, -8 -34, 12 -20 C 24 -30, 46 -26, 52 -10 C 66 -12, 76 2, 72 14 C 68 22, 48 24, 24 22 C -4 24, -36 23, -58 22 Z',
+  },
+];
+
+const [skyTex, sunTex, farTex, nearTex] = await Promise.all([
+  getImage({ src: skyTexImg, format: 'webp', width: 1920 }),
+  getImage({ src: sunTexImg, format: 'webp', width: 800 }),
+  getImage({ src: farTexImg, format: 'webp', width: 1920 }),
+  getImage({ src: nearTexImg, format: 'webp', width: 1920 }),
+]);
+---
+
+<div class:list={['dawn-hero', `dawn-${variant}`]} data-dawn-hero data-trigger={trigger}>
+  {trigger === 'visible' && (
+    <script is:inline>
+      (() => {
+        const hero = document.currentScript.parentElement;
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          hero.classList.add('waiting');
+        }
+      })();
+    </script>
+  )}
+  <svg viewBox={VIEWBOX} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id={p('cutout')} x="-5%" y="-12%" width="110%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="14" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" result="cut" />
+        <feDropShadow
+          in="cut"
+          dx="0"
+          dy="-3"
+          stdDeviation="4.5"
+          style="flood-color: var(--dawn-shadow); flood-opacity: var(--dawn-shadow-opacity);"
+        />
+      </filter>
+
+      <filter id={p('cloud-shadow')} x="-15%" y="-25%" width="130%" height="160%">
+        <feDropShadow
+          dx="1"
+          dy="3"
+          stdDeviation="3"
+          flood-opacity="0.16"
+          style="flood-color: var(--dawn-cloud-shadow);"
+        />
+      </filter>
+
+      <radialGradient id={p('glow-grad')} cx={SUN_CX / WIDTH} cy="0.62" r="0.52">
+        <stop offset="0%" stop-opacity="0.62" style="stop-color: var(--dawn-glow-color);" />
+        <stop offset="38%" stop-opacity="0.26" style="stop-color: var(--dawn-glow-mid);" />
+        <stop offset="100%" stop-opacity="0" style="stop-color: var(--color-bg);" />
+      </radialGradient>
+
+      <clipPath id={p('clip-far')}>
+        <path d={RIDGE_FAR} />
+      </clipPath>
+      <clipPath id={p('clip-mid')}>
+        <path d={RIDGE_MID} />
+      </clipPath>
+      <clipPath id={p('clip-near')}>
+        <path d={RIDGE_NEAR} />
+      </clipPath>
+      <clipPath id={p('clip-sun')}>
+        <path d={SUN_DISC} />
+      </clipPath>
+      <clipPath id={p('clip-rays')}>
+        {SUN_RAYS.map((ray) => (
+          <path d={ray.d} transform={`rotate(${ray.angle})`} />
+        ))}
+      </clipPath>
+    </defs>
+
+    {/* 1. Sky colored-pencil paper sheet */}
+    <rect width={WIDTH} height={HEIGHT} style="fill: var(--color-bg);" />
+    <image class="dawn-sky-img" href={skyTex.src} x="0" y="0" width={WIDTH} height={HEIGHT} preserveAspectRatio="xMidYMid slice" />
+    <rect class="dawn-glow" width={WIDTH} height={HEIGHT} fill={`url(#${p('glow-grad')})`} />
+
+    {/* 2. Drifting cut-out clouds */}
+    <g class="dawn-clouds">
+      {CLOUDS.map((cloud) => (
+        <g
+          class="cloud-drift"
+          style={`--drift: ${cloud.drift}px; --cloud-dur: ${cloud.duration}s; --cloud-delay: ${cloud.delay}s;`}
+        >
+          <g transform={`translate(${cloud.x} ${cloud.y}) scale(${cloud.scale})`} filter={`url(#${p('cloud-shadow')})`}>
+            <path d={cloud.d} stroke-width="3" style="fill: var(--dawn-paper-rim); stroke: var(--color-bg-alt);" />
+            <path d={cloud.d} fill-opacity="0.06" style="fill: var(--mark-1);" />
+          </g>
+        </g>
+      ))}
+    </g>
+
+    {/* 3. Far horizon ridge */}
+    <g filter={`url(#${p('cutout')})`}>
+      <path d={RIDGE_FAR} class="paper-rim" stroke-linejoin="round" />
+      <g clip-path={`url(#${p('clip-far')})`}>
+        <image href={farTex.src} x="-50" y="250" width="1700" height="440" preserveAspectRatio="xMidYMid slice" opacity="0.88" />
+        <rect x="-40" y="280" width="1680" height="380" opacity="0.16" style="fill: var(--color-bg-alt);" />
+      </g>
+    </g>
+
+    {/* 4. Rising sun and radiating paper sunbeams (no heavy turbulence filter on moving group) */}
+    <g transform={`translate(${SUN_CX} ${SUN_CY}) scale(${SUN_SCALE})`}>
+      <g class="sun-rise">
+        <g class="sun-rays">
+          {SUN_RAYS.map((ray) => (
+            <path
+              d={ray.d}
+              transform={`rotate(${ray.angle})`}
+              fill-opacity="0.35"
+              stroke-width="2"
+              stroke-linejoin="round"
+              style="fill: var(--color-bg); stroke: var(--dawn-paper-rim);"
+            />
+          ))}
+          <g clip-path={`url(#${p('clip-rays')})`} opacity="0.62">
+            <image href={sunTex.src} x="-240" y="-240" width="480" height="480" preserveAspectRatio="xMidYMid slice" />
+          </g>
+        </g>
+        <g class="sun-disc-wrap">
+          <path d={SUN_DISC} class="paper-rim" stroke-linejoin="round" />
+          <g clip-path={`url(#${p('clip-sun')})`}>
+            <image href={sunTex.src} x="-130" y="-130" width="260" height="260" preserveAspectRatio="xMidYMid slice" />
+          </g>
+        </g>
+      </g>
+    </g>
+
+    {/* 5. Midground rolling ridge */}
+    <g filter={`url(#${p('cutout')})`}>
+      <path d={RIDGE_MID} class="paper-rim" stroke-linejoin="round" />
+      <g clip-path={`url(#${p('clip-mid')})`}>
+        <g transform={`translate(${WIDTH} 0) scale(-1 1)`}>
+          <image href={farTex.src} x="-50" y="340" width="1700" height="350" preserveAspectRatio="xMidYMid slice" />
+        </g>
+        <rect x="-40" y="360" width="1680" height="300" class="mid-tint" />
+      </g>
+    </g>
+
+    {/* 6. Foreground ridge */}
+    <g filter={`url(#${p('cutout')})`}>
+      <path d={RIDGE_NEAR} class="paper-rim" stroke-linejoin="round" />
+      <g clip-path={`url(#${p('clip-near')})`}>
+        <image href={nearTex.src} x="-50" y="420" width="1700" height="270" preserveAspectRatio="xMidYMid slice" />
+        <rect x="-40" y="440" width="1680" height="220" class="near-tint" />
+      </g>
+    </g>
+  </svg>
+</div>
+
+<script>
+  const targets = document.querySelectorAll<HTMLElement>('[data-dawn-hero][data-trigger="visible"]');
+  if (targets.length) {
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove('waiting');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.2 },
+      );
+      targets.forEach((el) => observer.observe(el));
+    } else {
+      targets.forEach((el) => el.classList.remove('waiting'));
+    }
+  }
+</script>
+
+<style>
+  .dawn-hero {
+    position: relative;
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    mask: var(--art-mask-bleed);
+    overflow: hidden;
+    background: var(--color-bg);
+  }
+
+  .dawn-home {
+    height: var(--dawn-home-height);
+  }
+
+  .dawn-article {
+    height: var(--dawn-article-height);
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .dawn-sky-img {
+    opacity: var(--dawn-sky-opacity);
+  }
+
+  .paper-rim {
+    fill: var(--dawn-paper-rim);
+    stroke: var(--dawn-paper-rim);
+    stroke-width: var(--dawn-rim-width);
+  }
+
+  .mid-tint {
+    fill: var(--dawn-mid-tint);
+    opacity: var(--dawn-mid-tint-opacity);
+  }
+
+  .near-tint {
+    fill: var(--dawn-near-tint);
+    opacity: var(--dawn-near-tint-opacity);
+  }
+
+  .sun-disc-wrap {
+    filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--dawn-shadow) 24%, transparent));
+  }
+
+  .sun-rise {
+    transform: translateY(0);
+  }
+
+  .dawn-glow {
+    opacity: var(--dawn-glow-opacity);
+  }
+
+  .sun-rays {
+    opacity: var(--dawn-ray-opacity);
+    transform: scale(1);
+    transform-origin: 0 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sun-rise {
+      animation: dawn-rise var(--dawn-rise-duration) cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .dawn-glow {
+      animation: dawn-glow var(--dawn-rise-duration) ease-out both;
+    }
+
+    .sun-rays {
+      animation: dawn-rays var(--dawn-rise-duration) cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .cloud-drift {
+      animation: dawn-cloud calc(var(--cloud-dur) / max(var(--dawn-cloud-speed), 0.01)) ease-in-out var(--cloud-delay) infinite alternate;
+    }
+
+    .waiting :is(.sun-rise, .dawn-glow, .sun-rays, .cloud-drift) {
+      animation-play-state: paused;
+    }
+  }
+
+  @keyframes dawn-rise {
+    0% {
+      transform: translateY(var(--dawn-sun-offset));
+    }
+    100% {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes dawn-glow {
+    0% {
+      opacity: calc(var(--dawn-glow-opacity) * 0.15);
+    }
+    100% {
+      opacity: var(--dawn-glow-opacity);
+    }
+  }
+
+  @keyframes dawn-rays {
+    0% {
+      opacity: 0;
+      transform: scale(0.76);
+    }
+    32% {
+      opacity: calc(var(--dawn-ray-opacity) * 0.2);
+      transform: scale(0.84);
+    }
+    100% {
+      opacity: var(--dawn-ray-opacity);
+      transform: scale(1);
+    }
+  }
+
+  @keyframes dawn-cloud {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(var(--drift));
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .dawn-home {
+      height: clamp(16rem, 48svh, 28rem);
+    }
+
+    .dawn-article {
+      height: clamp(15rem, 42svh, 26rem);
+    }
+  }
+</style>

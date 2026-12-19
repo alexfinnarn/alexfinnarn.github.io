@@ -16,6 +16,7 @@ const writing = defineCollection({
       updatedDate: z.coerce.date().optional(),
       image: image().optional(),
       imageAlt: z.string().optional(),
+      hero: z.enum(['dawn']).optional(),
       topics: z.array(z.string()).default([]),
       // Published elsewhere (Medium): the index links out instead of to a page here.
       externalUrl: z.url().optional(),

@@ -14,6 +14,7 @@ Sections:
 - [The pencil cursor](#the-pencil-cursor)
 - [Post lists](#post-lists)
 - [Article pages](#article-pages)
+- [Article heroes](#article-heroes)
 - [Home: the forest scene](#home-the-forest-scene)
 - [Home: "What I do" (hidden)](#home-what-i-do-hidden)
 - [The Hero component (unused)](#the-hero-component-unused)
@@ -114,6 +115,20 @@ On Writing, the topic pages and Home's featured writing (`ArticleList` with `Art
 - The full-width paper with a 44rem text column on its left, leaving a wide empty margin on the right.
 - A narrower 62ch column on the narrow paper.
 - The full-width paper with a 62ch text column centered on it.
+
+## Article heroes
+
+`ArticleHero` with `DawnHero` (`src/components/heroes/`), optional per article via the `hero` field in frontmatter.
+
+**Now:**
+- A full-bleed viewport-wide band with ragged top and bottom edges (`--art-mask-bleed`, matching Home's forest), sitting below the header patch above the article paper column on article pages and leading Home's Writing section when the newest post has a `hero`, with no visible "Writing" cut-out heading ("Writing" is kept visually hidden for screen readers) and the post's title card on a paper cut-out (`.cutout`) overlapping the bottom-left edge.
+- Built from generated colored-pencil paper sheets (`src/assets/heroes/dawn/`, optimized to WebP via `astro:assets`) clipped into layered SVG paper cut-out silhouettes with cream cut-paper rims and cast drop shadows.
+- All colors, opacities, rim width, shadow strength, motion timing, and band heights live in the `--dawn-*` role tokens in `src/styles/tokens/themes.css` (values tuned by Alex in the lab, 2026-12-19).
+- Plays on load on article pages and waits until scrolled into view on Home (`IntersectionObserver`, threshold `0.2`). Visitors who ask for reduced motion see the finished full-dawn frame immediately.
+
+**Ruled out:**
+- Pure inline SVG `<pattern>` colored-pencil hatching in place of generated colored-pencil paper sheets.
+- A wide inset ragged-edge box framed by hatching on all four sides instead of a full-bleed band.
 
 ## Home: the forest scene
 

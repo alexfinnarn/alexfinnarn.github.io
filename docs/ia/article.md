@@ -9,6 +9,7 @@ Often the first page someone sees, because articles get forwarded. It has to sta
 
 ## Decisions
 
+- An article with a `hero` opens with a full-bleed animated band above the article paper column.
 - Above the title, a link back to Writing.
 - Under the title: the author's name, published date, updated date (when edited after publishing), and reading time.
 - No related or "next" articles for now.
