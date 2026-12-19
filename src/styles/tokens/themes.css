@@ -117,6 +117,28 @@
      "Writing" heading. Its edge blur and shadow are the name's. */
   --cutout-tilt: -2deg;
 
+  /* Article hero: Dawn (layered colored-pencil paper cut-outs). Values tuned by Alex (2026-12-19). */
+  --dawn-rise-duration: 6.1s;
+  --dawn-sun-offset: 245px;
+  --dawn-cloud-speed: 0.4;
+  --dawn-ray-opacity: 0.84;
+  --dawn-sky-opacity: 0.89;
+  --dawn-glow-color: var(--dawn-amber);
+  --dawn-glow-opacity: 0.75;
+  --dawn-glow-mid: var(--pencil-pink);
+  --dawn-mid-tint: var(--dawn-plum);
+  --dawn-mid-tint-opacity: 0.27;
+  --dawn-near-tint: var(--dawn-moss);
+  --dawn-near-tint-opacity: 0.15;
+  --dawn-paper-rim: var(--cutout-paper);
+  --dawn-rim-width: 8px;
+  --dawn-shadow: var(--graphite-900);
+  --dawn-shadow-opacity: 0.23;
+  --dawn-cloud-shadow: var(--graphite-600);
+  --dawn-home-height: clamp(20rem, 63svh, 48rem);
+  --dawn-article-height: clamp(18rem, 53svh, 42rem);
+  --dawn-card-overlap: 4.97rem;
+
   /* Links are underlined with a hand-drawn blue pencil stroke that thickens on hover (the link
      rules in global.css). Values set by Alex with sliders (2026-11-27). The stroke is blue
      pencil, about 4:1 on paper, so it also works as the menu's current-page mark. */
