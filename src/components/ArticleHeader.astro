@@ -25,7 +25,7 @@ const iso = (date: Date) => date.toISOString().slice(0, 10);
     {updatedDate && <span>Updated <time datetime={iso(updatedDate)}>{formatDate(updatedDate)}</time></span>}
     <span>{minutes} min read</span>
   </p>
-  <p class="lede measure">{description}</p>
+  {description && <p class="lede measure">{description}</p>}
 </header>
 
 <style>

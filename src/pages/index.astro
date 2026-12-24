@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import ForestScene from '../components/ForestScene.astro';
 import ArticleList from '../components/ArticleList.astro';
 import ArticleListItem from '../components/ArticleListItem.astro';
-import { getArticles, articleHref } from '../lib/content';
+import ArticleHero from '../components/heroes/ArticleHero.astro';
+import { getArticles, articleHref, formatDate } from '../lib/content';
 import { getForest } from '../lib/forest';
 import { site } from '../site';
 // "What I do" is hidden until there is more work to show (2026-11-14). To bring it back,
@@ -12,6 +13,8 @@ import { site } from '../site';
 // import { situations } from '../data/situations';
 
 const featured = (await getArticles()).slice(0, 3);
+const lead = featured[0]?.data.hero ? featured[0] : undefined;
+const listArticles = lead ? featured.slice(1) : featured;
 const forest = await getForest();
 ---
 
@@ -38,18 +41,42 @@ const forest = await getForest();
 
   {featured.length > 0 && (
     <section class="container section writing">
-      <h2 class="cutout">Writing</h2>
-      <ArticleList>
-        {featured.map((article) => (
-          <ArticleListItem
-            title={article.data.title}
-            href={articleHref(article)}
-            date={article.data.publishedDate}
-            description={article.data.description}
-            external={article.data.externalUrl ? 'Medium' : undefined}
-          />
-        ))}
-      </ArticleList>
+      <h2 class={lead ? 'visually-hidden' : 'cutout'}>Writing</h2>
+      {lead && (
+        <article class="featured-leader">
+          <ArticleHero hero={lead.data.hero!} variant="home" trigger="visible" idPrefix="home-dawn" />
+          <div class="featured-card cutout">
+            <h3 class="featured-title">
+              <a class="title-link" href={articleHref(lead)}>{lead.data.title}</a>
+            </h3>
+            {lead.data.description && <p class="featured-desc">{lead.data.description}</p>}
+            <div class="featured-foot">
+              <p class="featured-meta">
+                <time datetime={lead.data.publishedDate.toISOString().slice(0, 10)}>
+                  {formatDate(lead.data.publishedDate)}
+                </time>
+                {lead.data.externalUrl && <span>On Medium</span>}
+              </p>
+              <a class="featured-more" href={articleHref(lead)}>
+                Read more<span class="visually-hidden">: {lead.data.title}</span> →
+              </a>
+            </div>
+          </div>
+        </article>
+      )}
+      {listArticles.length > 0 && (
+        <ArticleList>
+          {listArticles.map((article) => (
+            <ArticleListItem
+              title={article.data.title}
+              href={articleHref(article)}
+              date={article.data.publishedDate}
+              description={article.data.description}
+              external={article.data.externalUrl ? 'Medium' : undefined}
+            />
+          ))}
+        </ArticleList>
+      )}
       <p class="more patch tilt"><a href="/writing/">All writing</a></p>
     </section>
   )}
@@ -95,6 +122,106 @@ const forest = await getForest();
 
   .writing h2 {
     margin-bottom: calc(-1 * var(--space-3));
+  }
+
+  .writing:has(.featured-leader) {
+    padding-top: var(--space-6);
+    margin-top: var(--space-5);
+  }
+
+  .featured-leader {
+    position: relative;
+    margin-bottom: var(--space-8);
+    isolation: isolate;
+  }
+
+  .featured-card {
+    position: relative;
+    z-index: 2;
+    max-width: 31rem;
+    margin-top: calc(-1 * var(--dawn-card-overlap));
+    margin-left: clamp(var(--space-2), 2vw, var(--space-4));
+    padding: var(--space-4) var(--space-5);
+    --cutout-tilt: var(--post-tilt);
+  }
+
+  .featured-title {
+    font-size: clamp(var(--size-xl), 1.15rem + 0.9vw, var(--h2-size));
+    line-height: 1.12;
+    margin-bottom: var(--space-2);
+  }
+
+  .featured-desc {
+    margin: 0;
+    font-size: var(--size-md);
+    color: var(--color-text-muted);
+  }
+
+  .featured-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    margin-top: var(--space-4);
+    font-family: var(--font-label);
+    font-size: var(--size-sm);
+  }
+
+  .featured-meta {
+    display: flex;
+    gap: var(--space-3);
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  .featured-meta time {
+    position: relative;
+    padding-inline-start: 1.9em;
+  }
+
+  .featured-meta time::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0.3em;
+    width: 1.6em;
+    height: 0.75em;
+    background: var(--mark-2);
+    mask: var(--link-underline) 0 0 / 100% 100% no-repeat;
+  }
+
+  .featured-more {
+    position: relative;
+    padding-bottom: var(--link-underline-gap);
+    color: var(--color-text);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .featured-more::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--link-underline-size);
+    background: var(--mark-2);
+    mask: var(--link-underline) 0 0 / 100% 100% no-repeat;
+  }
+
+  .featured-more:hover {
+    color: var(--color-accent);
+  }
+
+  .featured-more:hover::after {
+    height: var(--link-underline-hover-size);
+  }
+
+  @media (max-width: 48rem) {
+    .featured-card {
+      margin-top: calc(-1 * min(var(--dawn-card-overlap), 3.75rem));
+      margin-inline: 0;
+      max-width: none;
+    }
   }
 
   /* A wider scrap than "What I do" uses, so the hatching doesn't show through behind the

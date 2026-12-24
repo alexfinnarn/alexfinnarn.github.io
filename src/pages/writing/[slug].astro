@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ArticleHeader from '../../components/ArticleHeader.astro';
+import ArticleHero from '../../components/heroes/ArticleHero.astro';
 import TopicList from '../../components/TopicList.astro';
 import CtaCard from '../../components/CtaCard.astro';
 import { getArticles, readingMinutes, topicSlug, type Article } from '../../lib/content';
@@ -19,11 +20,16 @@ interface Props {
 }
 
 const { article } = Astro.props;
-const { title, description, publishedDate, updatedDate, topics, cta } = article.data;
+const { title, description, publishedDate, updatedDate, topics, hero, cta } = article.data;
 const { Content } = await render(article);
 ---
 
 <Base title={title} description={description} article={{ publishedDate, updatedDate, topics }}>
+  {hero && (
+    <div class="article-hero-bleed">
+      <ArticleHero hero={hero} variant="article" trigger="load" idPrefix="article-dawn" />
+    </div>
+  )}
   <article class="container patch page article">
     <ArticleHeader
       title={title}
@@ -48,6 +54,16 @@ const { Content } = await render(article);
 </Base>
 
 <style>
+  .article-hero-bleed {
+    position: relative;
+    z-index: 1;
+    margin-top: clamp(var(--space-7), 6vw, var(--space-9));
+  }
+
+  .article-hero-bleed + .article {
+    margin-top: 0;
+  }
+
   /* The paper narrows to the text column and centers; everything inside fills it. */
   .article {
     max-width: calc(var(--article-width) + 2 * var(--gutter));
